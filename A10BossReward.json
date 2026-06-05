@@ -1,0 +1,11 @@
+{
+  "id": "A10BossReward",
+  "name": "A10 Boss Rewards",
+  "author": "Dingo (saipop)",
+  "description": "Enable rewards on first boss of Ascension 10.",
+  "version": "v0.107.0",
+  "min_game_version": "0.103.1",
+  "has_pck": true,
+  "has_dll": true,
+  "affects_gameplay": true
+}

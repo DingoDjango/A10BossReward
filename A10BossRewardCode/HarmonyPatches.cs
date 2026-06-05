@@ -1,0 +1,57 @@
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Map;
+using MegaCrit.Sts2.Core.Rewards;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
+
+namespace A10BossReward.A10BossRewardCode
+{
+    internal static class HarmonyPatches
+    {
+        internal static void InitializeHarmony()
+        {
+            Harmony harmony = new Harmony($"Dingo.Harmony.{MainFile.ModId}");
+
+            harmony.Patch(
+                original: AccessTools.Method(typeof(RewardsSet), nameof(RewardsSet.WithRewardsFromRoom)),
+                prefix: new HarmonyMethod(typeof(HarmonyPatches), nameof(WithRewardsFromRoomPrefix))
+            );
+        }
+
+        // First act-3 boss in double-boss (A10): run normal reward gen. Final act otherwise unchanged.
+        private static bool WithRewardsFromRoomPrefix(RewardsSet __instance, AbstractRoom room, ref RewardsSet __result)
+        {
+            if (!IsFirstDoubleBossFight(__instance.Player.RunState))
+            {
+                return true;
+            }
+
+            __instance.Room = room;
+            if (!__instance.TryGenerateTutorialRewards(__instance.Player, room))
+            {
+                __instance.Rewards.AddRange(__instance.GenerateRewardsFor(__instance.Player, room));
+            }
+
+            if (room is CombatRoom combatRoom
+                && combatRoom.ExtraRewards.TryGetValue(__instance.Player, out List<Reward>? extra)
+                && extra is not null)
+            {
+                __instance.Rewards.AddRange(extra);
+            }
+
+            __result = __instance;
+            return false;
+        }
+
+        internal static bool IsFirstDoubleBossFight(IRunState runState)
+        {
+            if (runState.Map.SecondBossMapPoint == null)
+            {
+                return false;
+            }
+
+            MapCoord? coord = runState.CurrentMapCoord;
+            return coord == runState.Map.BossMapPoint.coord;
+        }
+    }
+}

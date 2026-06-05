@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11716.220
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "A10BossReward", "A10BossReward.csproj", "{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		ExportDebug|Any CPU = ExportDebug|Any CPU
+		ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{DA738DAA-D891-4BF1-A0A8-E97BF93BBC15}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7C4E9A21-5B3D-4F8E-A901-2D6C8E4F1A0B}
+	EndGlobalSection
+EndGlobal
