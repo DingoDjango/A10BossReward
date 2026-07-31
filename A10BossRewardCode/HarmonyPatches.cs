@@ -1,4 +1,6 @@
+using System.Reflection;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
@@ -10,7 +12,7 @@ namespace A10BossReward.A10BossRewardCode
     {
         internal static void InitializeHarmony()
         {
-            Harmony harmony = new Harmony($"Dingo.Harmony.{MainFile.ModId}");
+            Harmony harmony = new($"Dingo.Harmony.{MainFile.ModId}");
 
             harmony.Patch(
                 original: AccessTools.Method(typeof(RewardsSet), nameof(RewardsSet.WithRewardsFromRoom)),
@@ -18,28 +20,28 @@ namespace A10BossReward.A10BossRewardCode
             );
         }
 
-        // First act-3 boss in double-boss (A10): run normal reward gen. Final act otherwise unchanged.
+        private static readonly MethodInfo GenerateRewardsForMethod = AccessTools.Method(typeof(RewardsSet), "GenerateRewardsFor", new[] { typeof(Player), typeof(AbstractRoom) });
+
         private static bool WithRewardsFromRoomPrefix(RewardsSet __instance, AbstractRoom room, ref RewardsSet __result)
         {
             if (!IsFirstDoubleBossFight(__instance.Player.RunState))
             {
-                return true;
+                return true; // Return to original method in all cases but double boss
             }
 
-            __instance.Room = room;
-            if (!__instance.TryGenerateTutorialRewards(__instance.Player, room))
+            if (room is CombatRoom combatRoom)
             {
-                __instance.Rewards.AddRange(__instance.GenerateRewardsFor(__instance.Player, room));
+                __instance.Rewards.AddRange((List<Reward>?)GenerateRewardsForMethod.Invoke(__instance, new object[] { __instance.Player, combatRoom }));
+
+                if (combatRoom.ExtraRewards.TryGetValue(__instance.Player, out List<Reward>? extra)
+                    && extra is not null)
+                {
+                    __instance.Rewards.AddRange(extra);
+                }
+
+                __result = __instance;
             }
 
-            if (room is CombatRoom combatRoom
-                && combatRoom.ExtraRewards.TryGetValue(__instance.Player, out List<Reward>? extra)
-                && extra is not null)
-            {
-                __instance.Rewards.AddRange(extra);
-            }
-
-            __result = __instance;
             return false;
         }
 
