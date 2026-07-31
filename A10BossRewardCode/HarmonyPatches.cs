@@ -29,6 +29,7 @@ namespace A10BossReward.A10BossRewardCode
                 return true; // Return to original method in all cases but double boss
             }
 
+            __instance.EmptyForRoom(room);
             if (room is CombatRoom combatRoom)
             {
                 __instance.Rewards.AddRange((List<Reward>?)GenerateRewardsForMethod.Invoke(__instance, new object[] { __instance.Player, combatRoom }));
